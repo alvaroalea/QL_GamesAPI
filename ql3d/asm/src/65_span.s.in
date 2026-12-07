@@ -1,0 +1,63 @@
+!  span_%P%: rellena d7+1 filas de un poligono convexo entre dos bordes (version %V%)
+!    d0 = x del borde A (16.16)   d1 = x del borde B (16.16)   a5 = pendiente A   a6 = pendiente B
+!    a0 = fila actual (puntero)   d4 = patron de esta fila (long, palabra duplicada)   a2 = patron de la otra paridad
+!    a3 = pr_masks (256 registros de 8 bytes por x: (mascara izq.<<16)|desplazamiento, (mascara der.<<16)|desplazamiento)   d7.w = filas-1   a4 = 1 si se escribio algun pixel (version con recorte)
+!    sale con d0,d1,a0,d4,a2 avanzados. Destruye d2,d3,d5,d6,d7,a1.
+!    Por fila: l = parte entera de A.x, r = la de B.x (se ordenan), y se escribe: palabra izquierda con mascara,
+!    palabras enteras (par de palabras con move.l por salto calculado) y palabra derecha con mascara.
+	.align	2
+span_%P%:
+%P%_row:
+	move.l	d0,d5
+	swap	d5
+	move.l	d1,d6
+	swap	d6
+	cmp.w	d5,d6
+	bge.b	%P%_o
+	exg	d5,d6
+%P%_o:
+@@CLIPCODE@@
+	lsl.w	#3,d5
+	move.l	0(a3,d5.w),d5		! d5 = (mascara izq. << 16) | desplazamiento (bytes) de la palabra izquierda
+	lea	0(a0,d5.w),a1
+	lsl.w	#3,d6
+	move.l	4(a3,d6.w),d6		! d6 = (mascara der. << 16) | desplazamiento de la palabra derecha
+	move.w	d6,d3
+	sub.w	d5,d3			! d3 = (wr-wl)*2
+	swap	d5			! mascaras en la palabra baja
+	swap	d6
+	subq.w	#2,d3
+	bmi.b	%P%_one			! una sola palabra
+	move.w	(a1),d2
+	eor.w	d4,d2
+	and.w	d5,d2
+	eor.w	d2,(a1)+
+	tst.w	d3
+	beq.b	%P%_end			! d3 = 0: las dos palabras son contiguas, sin palabras enteras en medio
+	lsr.w	#2,d3			! d3 = pares de palabras enteras, C = una palabra suelta
+	bcc.b	%P%_ev
+	move.w	d4,(a1)+
+%P%_ev:	neg.w	d3
+	add.w	d3,d3
+	jmp	%P%_end(pc,d3.w)
+@@UNROLL@@
+%P%_end:
+	move.w	(a1),d2
+	eor.w	d4,d2
+	and.w	d6,d2
+	eor.w	d2,(a1)
+	bra.b	%P%_adv
+%P%_one:
+	and.w	d6,d5
+	move.w	(a1),d2
+	eor.w	d4,d2
+	and.w	d5,d2
+	eor.w	d2,(a1)
+%P%_adv:
+	add.l	a5,d0
+	add.l	a6,d1
+	lea	128(a0),a0
+	exg	d4,a2
+	dbra	d7,%P%_row
+	rts
+

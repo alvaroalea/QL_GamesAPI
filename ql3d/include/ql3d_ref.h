@@ -1,0 +1,34 @@
+/* ql3d_ref.h - renombra toda la API a *_c (version de referencia en C). Se incluye en src/ql3d.c con -DQL3D_REF
+ * y en las pruebas antes de repetir ql3d_api.h; ql3d_unref.h lo deshace. */
+#define ql3d_init ql3d_init_c
+#define ql3d_set_projection ql3d_set_projection_c
+#define ql3d_set_znear ql3d_set_znear_c
+#define ql3d_pixels ql3d_pixels_c
+#define ql3d_pat_set ql3d_pat_set_c
+#define ql3d_pat_default ql3d_pat_default_c
+#define ql3d_begin ql3d_begin_c
+#define ql3d_end ql3d_end_c
+#define ql3d_blit_to ql3d_blit_to_c
+#define ql3d_mat_identity ql3d_mat_identity_c
+#define ql3d_mat_rotx ql3d_mat_rotx_c
+#define ql3d_mat_roty ql3d_mat_roty_c
+#define ql3d_mat_rotz ql3d_mat_rotz_c
+#define ql3d_mat_mul ql3d_mat_mul_c
+#define ql3d_mat_euler ql3d_mat_euler_c
+#define ql3d_mat_transpose ql3d_mat_transpose_c
+#define ql3d_mat_vec ql3d_mat_vec_c
+#define ql3d_prepare ql3d_prepare_c
+#define ql3d_draw ql3d_draw_c
+#define ql3d_draw_wire ql3d_draw_wire_c
+#define ql3d_scene_reset ql3d_scene_reset_c
+#define ql3d_scene_add ql3d_scene_add_c
+#define ql3d_scene_draw ql3d_scene_draw_c
+#define ql3d_plot ql3d_plot_c
+#define ql3d_line ql3d_line_c
+#define ql3d_wire ql3d_wire_c
+#define ql3d_poly ql3d_poly_c
+#define ql3d_tri ql3d_tri_c
+#define ql3d_xform ql3d_xform_c
+#define ql3d_faces ql3d_faces_c
+#define ql3d_clear ql3d_clear_c
+#define ql3d_blit ql3d_blit_c

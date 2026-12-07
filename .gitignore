@@ -2,5 +2,3 @@ build/
 __pycache__/
 *.o
 *.pyc
-ql3d/reference/
-ql3d/
