@@ -18,7 +18,7 @@ The goal is to make game development on the QL **easier for both humans and AIs*
 | [`qltext/`](qltext) | Text output for Mode 8 and Mode 4: opaque / transparent / XOR drawing, pixel-exact positioning and clipping, fixed and proportional fonts, left/centre/right alignment, justification and word wrap, inline colour codes, shadow and outline, cursor mode, fast 8×8 cell path. Ships with fonts extracted from classic QL games as `QLF1` blocks. | Working |
 | [`qlsound/`](qlsound) | Music and sound effects for an AY-3-8910-compatible PSG added to the QL (QLiont/Next, PiStorm, QSound, QIMSI Gold): board detection, 3-channel music player, SFX, pause and fade, optional 50 Hz interrupt hook. Includes a PT3 → `PSG1` converter. | Player tested on PC; board detection **not tested on hardware** |
 | `qlgame/` | Reserved for the game-level layer (main loop, input, timing, glue between modules). | Empty |
-| `qlmouse/` | Reserved for mouse input. | Empty |
+| [`qlmouse/`](qlmouse) | Mouse for Mode 8 and Mode 4: QIMSI, QIMI (QLiont/Next), mICE, Thor, plus keyboard emulation (cursors, F1–F5 / StarMouse) behind one API. Absolute position, 3 buttons + wheel + double click, 50 Hz / external interrupt hooks, customizable pointers with background save/restore compatible with Minerva double buffering (F3). | PC-tested; assembly tested in sQLux; **not tested on real hardware** |
 
 ## Repository layout
 
@@ -27,8 +27,8 @@ QL_GamesAPI/
 ├── ql3d/       3D engine        (include/ src/ asm/ examples/ tools/ tests/ doc/ claude/)
 ├── qltext/     text and fonts   (include/ src/ asm/ fonts/ examples/ tools/ tests/ doc/ claude/)
 ├── qlsound/    PSG music + SFX  (include/ src/ examples/ tools/ tests/ doc/ claude/)
-├── qlgame/     (planned)
-└── qlmouse/    (planned)
+├── qlmouse/    mouse + pointer  (include/ src/ examples/ tests/ qltest/ doc/ claude/)
+└── qlgame/     (planned)
 ```
 
 Each module follows the same conventions:
